@@ -1,0 +1,2209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TransparencEd — The Tutoring Platform That Sees What Others Miss</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════
+   CSS VARIABLES & RESET
+   ═══════════════════════════════════════ */
+:root {
+  --navy: #0B2D45;
+  --navy-90: #0B2D45e6;
+  --ocean: #1B7FA3;
+  --ocean-dark: #14627E;
+  --ocean-light: #E6F3F8;
+  --amber: #D4922A;
+  --amber-glow: #F5C661;
+  --amber-light: #FEF8EE;
+  --sky: #F0F6FA;
+  --cloud: #F8FAFB;
+  --slate: #5E7D94;
+  --slate-light: #8BA3B5;
+  --border: #DDE8EF;
+  --white: #FFFFFF;
+
+  --tutor: #2D8A7A;
+  --tutor-bg: #EEFAF7;
+  --student: #C45A3C;
+  --student-bg: #FDF3F0;
+  --parent: #9E3A5C;
+  --parent-bg: #FDF0F4;
+  --admin: #5B52A0;
+  --admin-bg: #F3F1FA;
+
+  --health-green: #22C55E;
+  --health-yellow: #EAB308;
+  --health-red: #EF4444;
+
+  --font-display: 'Newsreader', Georgia, serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+
+body {
+  font-family: var(--font-body);
+  color: var(--navy);
+  background: var(--white);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+img { max-width: 100%; display: block; }
+a { text-decoration: none; color: inherit; }
+button { border: none; background: none; cursor: pointer; font-family: inherit; }
+
+/* ═══════════════════════════════════════
+   TYPOGRAPHY
+   ═══════════════════════════════════════ */
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+h1 { font-size: clamp(2.8rem, 5.5vw, 4.2rem); }
+h2 { font-size: clamp(2.2rem, 4vw, 3.2rem); }
+h3 { font-size: clamp(1.4rem, 2.5vw, 1.75rem); }
+h4 { font-size: 1.15rem; font-weight: 600; font-family: var(--font-body); letter-spacing: -0.01em; }
+
+.label {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ocean);
+}
+
+.body-lg { font-size: 1.2rem; line-height: 1.7; color: var(--slate); }
+.body-md { font-size: 1.05rem; line-height: 1.7; color: var(--slate); }
+
+/* ═══════════════════════════════════════
+   LAYOUT
+   ═══════════════════════════════════════ */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.section-pad {
+  padding: 120px 0;
+}
+
+/* ═══════════════════════════════════════
+   BUTTONS
+   ═══════════════════════════════════════ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 28px;
+  border-radius: 100px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: all 0.3s var(--ease-out);
+}
+
+.btn-primary {
+  background: var(--navy);
+  color: var(--white);
+  box-shadow: 0 2px 8px rgba(11,45,69,0.2);
+}
+.btn-primary:hover {
+  background: #0E3A5A;
+  box-shadow: 0 4px 20px rgba(11,45,69,0.3);
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  border: 1.5px solid var(--border);
+  color: var(--navy);
+  background: var(--white);
+}
+.btn-secondary:hover {
+  border-color: var(--ocean);
+  color: var(--ocean);
+  background: var(--ocean-light);
+}
+
+.btn-amber {
+  background: var(--amber);
+  color: var(--white);
+  box-shadow: 0 2px 12px rgba(212,146,42,0.3);
+}
+.btn-amber:hover {
+  background: #C0841F;
+  box-shadow: 0 4px 24px rgba(212,146,42,0.4);
+  transform: translateY(-1px);
+}
+
+/* ═══════════════════════════════════════
+   ANIMATIONS
+   ═══════════════════════════════════════ */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes signal-drift {
+  0% { opacity: 0; transform: translateY(40px) scale(0.5); }
+  15% { opacity: 0.7; }
+  50% { background: var(--ocean); }
+  85% { opacity: 0.3; }
+  100% { opacity: 0; transform: translateY(-120px) scale(0.8); }
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(1); opacity: 0.4; }
+  100% { transform: scale(2.5); opacity: 0; }
+}
+
+@keyframes typewriter-cursor {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@keyframes slide-in-right {
+  from { opacity: 0; transform: translateX(60px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes draw-path {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes node-fill {
+  from { transform: scale(0); }
+  to { transform: scale(1); }
+}
+
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(212,146,42,0.3); }
+  50% { box-shadow: 0 0 20px 8px rgba(212,146,42,0.15); }
+}
+
+/* ═══════════════════════════════════════
+   NAVIGATION
+   ═══════════════════════════════════════ */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.3s, background 0.3s;
+}
+.nav.scrolled {
+  border-bottom-color: var(--border);
+  background: rgba(255,255,255,0.95);
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-body);
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.logo-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--amber) 0%, var(--amber-glow) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+.logo-icon::before {
+  content: '';
+  width: 4px;
+  height: 12px;
+  background: var(--white);
+  border-radius: 2px;
+  box-shadow: 6px 4px 0 var(--white), -6px 2px 0 var(--white);
+}
+
+.logo-text-blue { color: var(--ocean); }
+.logo-text-dark { color: var(--navy); }
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--slate);
+  transition: color 0.2s;
+  position: relative;
+}
+.nav-links a:hover { color: var(--navy); }
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--ocean);
+  transition: width 0.3s var(--ease-out);
+}
+.nav-links a:hover::after { width: 100%; }
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.nav-login {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--slate);
+  transition: color 0.2s;
+}
+.nav-login:hover { color: var(--navy); }
+
+.nav-cta {
+  padding: 10px 22px;
+  font-size: 0.85rem;
+}
+
+.nav-mobile-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  padding: 8px;
+}
+.nav-mobile-toggle span {
+  width: 22px;
+  height: 2px;
+  background: var(--navy);
+  border-radius: 2px;
+  transition: all 0.3s;
+}
+
+/* ═══════════════════════════════════════
+   HERO SECTION
+   ═══════════════════════════════════════ */
+.hero {
+  min-height: 100vh;
+  padding-top: 72px;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(170deg, var(--white) 0%, var(--sky) 50%, var(--ocean-light) 100%);
+}
+
+.hero-particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.signal-particle {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--amber);
+  animation: signal-drift linear infinite;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+  padding: 60px 0;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: var(--amber-light);
+  border: 1px solid rgba(212,146,42,0.2);
+  border-radius: 100px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--amber);
+  margin-bottom: 28px;
+  animation: glow-pulse 3s ease-in-out infinite;
+}
+.hero-badge::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--amber);
+  animation: pulse-ring 2s ease-out infinite;
+  box-shadow: 0 0 0 0 rgba(212,146,42,0.4);
+}
+
+.hero h1 {
+  color: var(--navy);
+  margin-bottom: 24px;
+  max-width: 560px;
+}
+
+.hero h1 em {
+  font-style: italic;
+  color: var(--ocean);
+}
+
+.hero .body-lg {
+  max-width: 480px;
+  margin-bottom: 36px;
+}
+
+.hero-ctas {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.hero-cta-play {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--ocean);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.hero-cta-play::after {
+  content: '';
+  width: 0;
+  height: 0;
+  border-left: 6px solid var(--white);
+  border-top: 4px solid transparent;
+  border-bottom: 4px solid transparent;
+  margin-left: 2px;
+}
+
+/* Hero Mockup */
+.hero-mockup {
+  position: relative;
+  z-index: 2;
+  animation: slide-in-right 1s var(--ease-out) 0.3s both;
+}
+
+.mockup-frame {
+  background: var(--white);
+  border-radius: 20px;
+  box-shadow:
+    0 1px 3px rgba(11,45,69,0.04),
+    0 8px 30px rgba(11,45,69,0.08),
+    0 30px 60px rgba(11,45,69,0.06);
+  overflow: hidden;
+  position: relative;
+}
+
+.mockup-titlebar {
+  height: 44px;
+  background: var(--sky);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  gap: 8px;
+}
+.mockup-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--border);
+}
+.mockup-dot:nth-child(1) { background: #FF6058; }
+.mockup-dot:nth-child(2) { background: #FFBD2E; }
+.mockup-dot:nth-child(3) { background: #27CA40; }
+
+.mockup-titlebar-text {
+  flex: 1;
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--slate-light);
+  font-weight: 500;
+}
+
+.mockup-body {
+  padding: 24px;
+}
+
+/* Session Brief Mockup */
+.session-brief {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.brief-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brief-greeting {
+  font-size: 0.8rem;
+  color: var(--slate-light);
+}
+
+.brief-date {
+  font-size: 0.75rem;
+  color: var(--slate-light);
+  background: var(--sky);
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+
+.brief-title {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.brief-student {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+  background: var(--tutor-bg);
+  border-radius: 14px;
+  border: 1px solid rgba(45,138,122,0.1);
+}
+
+.student-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--tutor) 0%, #4ECDC4 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.student-info {
+  flex: 1;
+}
+
+.student-name {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--navy);
+}
+.student-detail {
+  font-size: 0.78rem;
+  color: var(--slate);
+}
+
+.health-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 100px;
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+.health-badge.green {
+  background: #DCFCE7;
+  color: #166534;
+}
+.health-badge.green::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--health-green);
+}
+
+.brief-section-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--slate-light);
+  margin-bottom: 6px;
+}
+
+.brief-items {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.brief-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 14px;
+  background: var(--sky);
+  border-radius: 10px;
+  font-size: 0.82rem;
+  color: var(--navy);
+  opacity: 0;
+  animation: fade-in-up 0.5s var(--ease-out) forwards;
+}
+.brief-item:nth-child(1) { animation-delay: 1.2s; }
+.brief-item:nth-child(2) { animation-delay: 1.6s; }
+
+.brief-item-icon {
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.brief-item-icon.focus {
+  background: rgba(27,127,163,0.12);
+  color: var(--ocean);
+}
+.brief-item-icon.alert {
+  background: rgba(234,179,8,0.12);
+  color: var(--health-yellow);
+}
+
+.brief-alert {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: #FEF9EC;
+  border: 1px solid rgba(234,179,8,0.15);
+  border-radius: 10px;
+  font-size: 0.82rem;
+  color: #92400E;
+  opacity: 0;
+  animation: fade-in-up 0.5s var(--ease-out) 2s forwards;
+}
+
+.ai-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  background: linear-gradient(135deg, var(--amber-light), rgba(27,127,163,0.05));
+  border: 1px solid rgba(212,146,42,0.15);
+  border-radius: 6px;
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: var(--amber);
+  white-space: nowrap;
+}
+
+/* ═══════════════════════════════════════
+   TRUST BAR
+   ═══════════════════════════════════════ */
+.trust-bar {
+  padding: 40px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: var(--white);
+  overflow: hidden;
+}
+
+.trust-label {
+  text-align: center;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--slate-light);
+  letter-spacing: 0.04em;
+  margin-bottom: 24px;
+}
+
+.trust-marquee {
+  display: flex;
+  gap: 60px;
+  animation: marquee 25s linear infinite;
+  width: max-content;
+}
+
+.trust-logo {
+  font-family: var(--font-body);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--slate-light);
+  white-space: nowrap;
+  opacity: 0.5;
+  letter-spacing: -0.01em;
+}
+
+/* ═══════════════════════════════════════
+   HOW IT WORKS — SIGNAL FLOW
+   ═══════════════════════════════════════ */
+.signal-flow {
+  background: var(--white);
+}
+
+.signal-flow-header {
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto 72px;
+}
+
+.signal-flow-header h2 {
+  margin-bottom: 16px;
+}
+
+.flow-steps {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 32px;
+  position: relative;
+}
+
+.flow-steps::before {
+  content: '';
+  position: absolute;
+  top: 48px;
+  left: 16.67%;
+  right: 16.67%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--amber), var(--ocean), var(--tutor));
+  z-index: 0;
+}
+
+.flow-step {
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.flow-step-icon {
+  width: 96px;
+  height: 96px;
+  border-radius: 24px;
+  margin: 0 auto 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  position: relative;
+}
+
+.flow-step:nth-child(1) .flow-step-icon {
+  background: var(--amber-light);
+  border: 2px solid rgba(212,146,42,0.15);
+}
+.flow-step:nth-child(2) .flow-step-icon {
+  background: var(--ocean-light);
+  border: 2px solid rgba(27,127,163,0.15);
+}
+.flow-step:nth-child(3) .flow-step-icon {
+  background: var(--tutor-bg);
+  border: 2px solid rgba(45,138,122,0.15);
+}
+
+.flow-step h4 {
+  margin-bottom: 8px;
+}
+
+.flow-step p {
+  font-size: 0.9rem;
+  color: var(--slate);
+  max-width: 280px;
+  margin: 0 auto;
+}
+
+/* ═══════════════════════════════════════
+   RESULT CHAIN
+   ═══════════════════════════════════════ */
+.results {
+  background: var(--sky);
+}
+
+.results-header {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 64px;
+}
+.results-header h2 { margin-bottom: 16px; }
+
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.result-card {
+  background: var(--white);
+  border-radius: 20px;
+  padding: 28px 24px;
+  border: 1px solid var(--border);
+  transition: all 0.4s var(--ease-out);
+  position: relative;
+  overflow: hidden;
+}
+.result-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(11,45,69,0.08);
+  border-color: transparent;
+}
+
+.result-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+}
+.result-card:nth-child(1)::before { background: var(--tutor); }
+.result-card:nth-child(2)::before { background: var(--student); }
+.result-card:nth-child(3)::before { background: var(--parent); }
+.result-card:nth-child(4)::before { background: var(--admin); }
+
+.result-role {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.result-card:nth-child(1) .result-role { color: var(--tutor); }
+.result-card:nth-child(2) .result-role { color: var(--student); }
+.result-card:nth-child(3) .result-role { color: var(--parent); }
+.result-card:nth-child(4) .result-role { color: var(--admin); }
+
+.result-tagline {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 8px;
+  line-height: 1.3;
+}
+
+.result-desc {
+  font-size: 0.85rem;
+  color: var(--slate);
+  margin-bottom: 20px;
+  line-height: 1.6;
+}
+
+/* Mini mockups inside result cards */
+.mini-mockup {
+  background: var(--sky);
+  border-radius: 12px;
+  padding: 14px;
+  font-size: 0.75rem;
+}
+
+.mini-brief-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  color: var(--navy);
+}
+
+.mini-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.mini-path {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 0;
+}
+
+.path-node {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.55rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.path-node.done {
+  background: var(--student);
+  color: white;
+}
+.path-node.current {
+  background: white;
+  border: 2px solid var(--student);
+  color: var(--student);
+}
+.path-node.upcoming {
+  background: var(--border);
+  color: var(--slate-light);
+}
+
+.path-line {
+  flex: 1;
+  height: 2px;
+  background: var(--border);
+  min-width: 8px;
+}
+.path-line.done { background: var(--student); }
+
+.mini-digest-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 0;
+  color: var(--navy);
+  font-size: 0.75rem;
+}
+
+.mini-health-row {
+  display: flex;
+  gap: 6px;
+}
+
+.mini-health-card {
+  flex: 1;
+  padding: 8px;
+  border-radius: 8px;
+  background: var(--white);
+  text-align: center;
+}
+
+.mini-health-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin: 0 auto 4px;
+}
+
+.mini-health-name {
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: var(--navy);
+}
+.mini-health-status {
+  font-size: 0.6rem;
+  color: var(--slate-light);
+}
+
+/* ═══════════════════════════════════════
+   PRODUCT BENTO GRID
+   ═══════════════════════════════════════ */
+.product-showcase {
+  background: var(--white);
+}
+
+.product-header {
+  text-align: center;
+  max-width: 580px;
+  margin: 0 auto 64px;
+}
+.product-header h2 { margin-bottom: 16px; }
+
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: auto auto;
+  gap: 20px;
+}
+
+.bento-card {
+  border-radius: 24px;
+  padding: 32px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s var(--ease-out);
+  border: 1px solid var(--border);
+  background: var(--white);
+}
+.bento-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 48px rgba(11,45,69,0.08);
+}
+
+.bento-card-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.bento-card h3 {
+  margin-bottom: 10px;
+  font-size: 1.35rem;
+}
+
+.bento-card .bento-desc {
+  font-size: 0.88rem;
+  color: var(--slate);
+  margin-bottom: 24px;
+  line-height: 1.6;
+}
+
+.bento-health { grid-column: span 7; background: linear-gradient(145deg, var(--white) 60%, var(--tutor-bg)); }
+.bento-sessions { grid-column: span 5; background: linear-gradient(145deg, var(--white) 60%, var(--ocean-light)); }
+.bento-paths { grid-column: span 5; background: linear-gradient(145deg, var(--white) 60%, var(--student-bg)); }
+.bento-practice { grid-column: span 4; background: linear-gradient(145deg, var(--white) 60%, var(--amber-light)); }
+.bento-analytics { grid-column: span 3; background: var(--navy); color: var(--white); border-color: transparent; }
+.bento-analytics .bento-card-label { color: var(--amber-glow); }
+.bento-analytics .bento-desc { color: var(--slate-light); }
+
+/* HealthCards mockup */
+.health-grid-mock {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px;
+}
+
+.health-mock-card {
+  background: var(--white);
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: 0 2px 8px rgba(11,45,69,0.05);
+  border: 1px solid var(--border);
+  transition: all 0.3s;
+}
+.bento-card:hover .health-mock-card {
+  box-shadow: 0 4px 16px rgba(11,45,69,0.08);
+}
+
+.health-mock-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.health-mock-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 700;
+  font-size: 0.7rem;
+}
+
+.health-status-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.health-mock-name {
+  font-weight: 600;
+  font-size: 0.8rem;
+  color: var(--navy);
+}
+.health-mock-subject {
+  font-size: 0.7rem;
+  color: var(--slate-light);
+  margin-bottom: 8px;
+}
+.health-mock-bar {
+  height: 4px;
+  border-radius: 4px;
+  background: var(--border);
+  overflow: hidden;
+}
+.health-mock-bar-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 1s var(--ease-out);
+}
+
+/* Session Intelligence mockup */
+.session-mock {
+  background: var(--sky);
+  border-radius: 14px;
+  padding: 16px;
+  font-size: 0.78rem;
+}
+
+.session-mock-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.session-mock-title {
+  font-weight: 600;
+  color: var(--navy);
+}
+.session-mock-time {
+  font-size: 0.7rem;
+  color: var(--slate-light);
+}
+
+.transcript-line {
+  display: flex;
+  gap: 10px;
+  padding: 6px 0;
+  align-items: flex-start;
+}
+
+.transcript-speaker {
+  font-weight: 600;
+  color: var(--ocean);
+  white-space: nowrap;
+  font-size: 0.72rem;
+}
+
+.transcript-text {
+  color: var(--slate);
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+.transcript-highlight {
+  background: rgba(212,146,42,0.12);
+  padding: 1px 4px;
+  border-radius: 3px;
+  color: var(--amber);
+  font-weight: 500;
+}
+
+.ai-insight-box {
+  margin-top: 12px;
+  padding: 12px;
+  background: linear-gradient(135deg, var(--amber-light), rgba(27,127,163,0.04));
+  border: 1px solid rgba(212,146,42,0.12);
+  border-radius: 10px;
+}
+
+.ai-insight-label {
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--amber);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ai-insight-text {
+  font-size: 0.78rem;
+  color: var(--navy);
+  line-height: 1.5;
+}
+
+/* Smart Path mockup */
+.path-mock {
+  padding: 16px 0;
+}
+
+.path-mock-track {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin-bottom: 16px;
+}
+
+.path-mock-node {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.65rem;
+  font-weight: 700;
+  flex-shrink: 0;
+  position: relative;
+}
+.path-mock-node.completed {
+  background: var(--student);
+  color: white;
+}
+.path-mock-node.active {
+  background: white;
+  border: 2.5px solid var(--student);
+  color: var(--student);
+  box-shadow: 0 0 0 4px rgba(196,90,60,0.12);
+}
+.path-mock-node.locked {
+  background: var(--border);
+  color: var(--slate-light);
+}
+
+.path-mock-connector {
+  flex: 1;
+  height: 3px;
+  min-width: 12px;
+}
+.path-mock-connector.done { background: var(--student); }
+.path-mock-connector.pending { background: var(--border); }
+
+.path-mock-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.68rem;
+  color: var(--slate);
+}
+
+.path-mock-stat {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  padding: 10px 14px;
+  background: var(--student-bg);
+  border-radius: 10px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--student);
+}
+
+/* Practice mockup */
+.practice-mock {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.practice-bubble {
+  max-width: 85%;
+  padding: 12px 16px;
+  border-radius: 16px;
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+.practice-bubble.ai {
+  background: var(--sky);
+  color: var(--navy);
+  border-bottom-left-radius: 4px;
+  align-self: flex-start;
+}
+.practice-bubble.user {
+  background: var(--ocean);
+  color: white;
+  border-bottom-right-radius: 4px;
+  align-self: flex-end;
+}
+
+.practice-input {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  background: var(--sky);
+  border-radius: 12px;
+  margin-top: 4px;
+}
+.practice-input-text {
+  font-size: 0.78rem;
+  color: var(--slate-light);
+  flex: 1;
+}
+.practice-input-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--amber);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.practice-input-btn::after {
+  content: '\2192';
+  color: white;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+/* Analytics mockup */
+.analytics-mock {
+  margin-top: 8px;
+}
+
+.analytics-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  height: 80px;
+  padding-top: 10px;
+}
+
+.analytics-bar {
+  flex: 1;
+  border-radius: 4px 4px 0 0;
+  transition: height 1s var(--ease-out);
+}
+
+.analytics-stat {
+  margin-top: 16px;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+.analytics-number {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--amber-glow);
+}
+.analytics-unit {
+  font-size: 0.8rem;
+  color: var(--slate-light);
+}
+
+/* ═══════════════════════════════════════
+   NETWORK EFFECT
+   ═══════════════════════════════════════ */
+.network {
+  background: var(--navy);
+  color: var(--white);
+  position: relative;
+  overflow: hidden;
+}
+
+.network::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 30% 50%, rgba(27,127,163,0.12) 0%, transparent 60%),
+              radial-gradient(ellipse at 70% 50%, rgba(212,146,42,0.08) 0%, transparent 60%);
+}
+
+.network-inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.network-content .label { color: var(--amber-glow); }
+
+.network-content h2 {
+  color: var(--white);
+  margin: 16px 0;
+  line-height: 1.2;
+}
+
+.network-content .body-lg {
+  color: var(--slate-light);
+  margin-bottom: 32px;
+  max-width: 460px;
+}
+
+.network-quote {
+  padding: 20px 24px;
+  border-left: 3px solid var(--amber);
+  background: rgba(255,255,255,0.04);
+  border-radius: 0 12px 12px 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1rem;
+  color: rgba(255,255,255,0.75);
+  line-height: 1.6;
+}
+
+/* Network visualization */
+.network-viz {
+  height: 400px;
+  position: relative;
+}
+
+.network-node {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: white;
+  animation: float 4s ease-in-out infinite;
+}
+
+.network-node::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 18px;
+  border: 1px solid rgba(255,255,255,0.1);
+  animation: pulse-ring 3s ease-out infinite;
+}
+
+.node-1 { top: 15%; left: 20%; background: var(--ocean); animation-delay: 0s; }
+.node-2 { top: 60%; left: 10%; background: var(--tutor); animation-delay: 0.5s; }
+.node-3 { top: 30%; left: 55%; background: var(--amber); animation-delay: 1s; }
+.node-4 { top: 70%; left: 50%; background: var(--admin); animation-delay: 1.5s; }
+.node-5 { top: 20%; left: 80%; background: var(--student); animation-delay: 0.8s; }
+.node-6 { top: 75%; left: 80%; background: var(--ocean); animation-delay: 1.2s; }
+
+.network-line {
+  position: absolute;
+  background: linear-gradient(90deg, rgba(255,255,255,0.06), rgba(255,255,255,0.15), rgba(255,255,255,0.06));
+  height: 1px;
+  transform-origin: left center;
+}
+
+/* ═══════════════════════════════════════
+   STATS
+   ═══════════════════════════════════════ */
+.stats {
+  padding: 80px 0;
+  background: var(--white);
+  border-top: 1px solid var(--border);
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+  text-align: center;
+}
+
+.stat-number {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5vw, 3.5rem);
+  font-weight: 600;
+  color: var(--navy);
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.stat-label {
+  font-size: 0.95rem;
+  color: var(--slate);
+}
+
+/* ═══════════════════════════════════════
+   FINAL CTA
+   ═══════════════════════════════════════ */
+.cta-final {
+  padding: 120px 0;
+  background: linear-gradient(145deg, var(--sky) 0%, var(--amber-light) 50%, var(--ocean-light) 100%);
+  position: relative;
+}
+
+.cta-final::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 30% 40%, rgba(212,146,42,0.08), transparent 50%),
+              radial-gradient(circle at 70% 60%, rgba(27,127,163,0.06), transparent 50%);
+}
+
+.cta-inner {
+  text-align: center;
+  position: relative;
+  z-index: 1;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.cta-inner h2 { margin-bottom: 16px; }
+.cta-inner .body-lg { margin-bottom: 36px; }
+
+.cta-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+/* ═══════════════════════════════════════
+   FOOTER
+   ═══════════════════════════════════════ */
+.footer {
+  background: var(--navy);
+  color: rgba(255,255,255,0.7);
+  padding: 72px 0 40px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr repeat(4, 1fr);
+  gap: 40px;
+  margin-bottom: 48px;
+}
+
+.footer-brand p {
+  font-size: 0.88rem;
+  color: var(--slate);
+  margin-top: 16px;
+  max-width: 260px;
+  line-height: 1.6;
+}
+
+.footer-col h4 {
+  color: rgba(255,255,255,0.4);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.footer-col ul { list-style: none; }
+
+.footer-col li {
+  margin-bottom: 10px;
+}
+
+.footer-col a {
+  font-size: 0.88rem;
+  color: rgba(255,255,255,0.6);
+  transition: color 0.2s;
+}
+.footer-col a:hover {
+  color: var(--white);
+}
+
+.footer-bottom {
+  padding-top: 32px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.35);
+}
+
+.footer-legal {
+  display: flex;
+  gap: 24px;
+}
+.footer-legal a {
+  color: rgba(255,255,255,0.35);
+  transition: color 0.2s;
+}
+.footer-legal a:hover { color: rgba(255,255,255,0.7); }
+
+/* ═══════════════════════════════════════
+   RESPONSIVE
+   ═══════════════════════════════════════ */
+@media (max-width: 1024px) {
+  .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+  .hero-mockup { max-width: 540px; margin: 0 auto; }
+  .results-grid { grid-template-columns: 1fr 1fr; }
+  .bento-health { grid-column: span 12; }
+  .bento-sessions { grid-column: span 6; }
+  .bento-paths { grid-column: span 6; }
+  .bento-practice { grid-column: span 6; }
+  .bento-analytics { grid-column: span 6; }
+  .network-inner { grid-template-columns: 1fr; gap: 40px; }
+  .network-viz { height: 280px; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 768px) {
+  .section-pad { padding: 80px 0; }
+  .nav-links { display: none; }
+  .nav-mobile-toggle { display: flex; }
+  .hero { min-height: auto; padding-top: 100px; padding-bottom: 60px; }
+  .hero-grid { padding: 20px 0; }
+  .flow-steps { grid-template-columns: 1fr; gap: 40px; }
+  .flow-steps::before { display: none; }
+  .results-grid { grid-template-columns: 1fr; }
+  .bento-health, .bento-sessions, .bento-paths, .bento-practice, .bento-analytics { grid-column: span 12; }
+  .health-grid-mock { grid-template-columns: 1fr; }
+  .stats-grid { grid-template-columns: 1fr; gap: 32px; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════
+     NAVIGATION
+     ═══════════════════════════════════════ -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="/" class="nav-logo">
+      <div class="logo-icon"></div>
+      <span><span class="logo-text-dark">Transparenc</span><span class="logo-text-blue">Ed</span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#product">Product</a></li>
+      <li><a href="#solutions">Solutions</a></li>
+      <li><a href="#resources">Resources</a></li>
+      <li><a href="#company">Company</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="/login" class="nav-login">Log in</a>
+      <a href="/signup" class="btn btn-primary nav-cta">Get started</a>
+    </div>
+    <button class="nav-mobile-toggle" id="mobileToggle">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════
+     HERO SECTION
+     ═══════════════════════════════════════ -->
+<section class="hero">
+  <div class="hero-particles" id="heroParticles"></div>
+  <div class="container hero-grid">
+    <div class="hero-content">
+      <div class="hero-badge reveal">
+        <span>AI-powered signal intelligence</span>
+      </div>
+      <h1 class="reveal reveal-delay-1">The tutoring platform that <em>sees</em> what others miss</h1>
+      <p class="body-lg reveal reveal-delay-2">We turn the invisible signals inside every tutoring session into precise next steps — for every tutor, student, and parent. Automatically.</p>
+      <div class="hero-ctas reveal reveal-delay-3">
+        <a href="#demo" class="btn btn-primary">Request a demo</a>
+        <a href="#how" class="btn btn-secondary">
+          <span class="hero-cta-play"></span>
+          Watch it work
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-mockup">
+      <div class="mockup-frame">
+        <div class="mockup-titlebar">
+          <div class="mockup-dot"></div>
+          <div class="mockup-dot"></div>
+          <div class="mockup-dot"></div>
+          <span class="mockup-titlebar-text">TransparencEd — Tutor Dashboard</span>
+        </div>
+        <div class="mockup-body">
+          <div class="session-brief">
+            <div class="brief-header">
+              <span class="brief-greeting">Good morning, Sarah</span>
+              <span class="brief-date">Mar 15, 2026</span>
+            </div>
+            <div class="brief-title">Today's Session Brief</div>
+            <div class="brief-student">
+              <div class="student-avatar">EC</div>
+              <div class="student-info">
+                <div class="student-name">Emma Chen</div>
+                <div class="student-detail">Grade 8 · Algebra II · 3:30 PM</div>
+              </div>
+              <div class="health-badge green">On Track</div>
+            </div>
+
+            <div>
+              <div class="brief-section-label">🎯 Focus today</div>
+              <div class="brief-items">
+                <div class="brief-item">
+                  <div class="brief-item-icon focus">&#9678;</div>
+                  <span>Quadratic formula practice — she solved 4/7 correctly last session</span>
+                </div>
+                <div class="brief-item">
+                  <div class="brief-item-icon focus">&#9678;</div>
+                  <span>Review factoring gaps flagged in Smart Path assessment</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="brief-alert">
+              <div class="brief-item-icon alert">&#9889;</div>
+              <span>Confidence dipped last session — consider starting with a warmup win</span>
+              <span class="ai-tag">&#10022; AI Insight</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     TRUST BAR
+     ═══════════════════════════════════════ -->
+<section class="trust-bar">
+  <div class="trust-label">Trusted by forward-thinking tutoring companies</div>
+  <div class="trust-marquee" id="trustMarquee">
+    <span class="trust-logo">Elev8 Tutoring</span>
+    <span class="trust-logo">Bright Minds Academy</span>
+    <span class="trust-logo">Summit Learning</span>
+    <span class="trust-logo">Apex Tutors</span>
+    <span class="trust-logo">Scholar's Edge</span>
+    <span class="trust-logo">NextGen Prep</span>
+    <span class="trust-logo">Peak Performance</span>
+    <span class="trust-logo">Catalyst Education</span>
+    <span class="trust-logo">Elev8 Tutoring</span>
+    <span class="trust-logo">Bright Minds Academy</span>
+    <span class="trust-logo">Summit Learning</span>
+    <span class="trust-logo">Apex Tutors</span>
+    <span class="trust-logo">Scholar's Edge</span>
+    <span class="trust-logo">NextGen Prep</span>
+    <span class="trust-logo">Peak Performance</span>
+    <span class="trust-logo">Catalyst Education</span>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     SIGNAL FLOW — HOW IT WORKS
+     ═══════════════════════════════════════ -->
+<section class="signal-flow section-pad" id="how">
+  <div class="container">
+    <div class="signal-flow-header">
+      <p class="label reveal">How it works</p>
+      <h2 class="reveal reveal-delay-1">Every session generates signals. We make them <em>visible</em>.</h2>
+      <p class="body-md reveal reveal-delay-2">Most platforms record what happened after it's over. TransparencEd surfaces what is about to happen — with enough time to act.</p>
+    </div>
+
+    <div class="flow-steps">
+      <div class="flow-step reveal">
+        <div class="flow-step-icon">&#127908;</div>
+        <h4>Record</h4>
+        <p>Sessions are captured automatically — video, audio, and transcript — with zero extra work for your tutors.</p>
+      </div>
+      <div class="flow-step reveal reveal-delay-1">
+        <div class="flow-step-icon">&#10022;</div>
+        <h4>Understand</h4>
+        <p>AI analyzes every session for comprehension signals, confidence shifts, topic gaps, and engagement patterns.</p>
+      </div>
+      <div class="flow-step reveal reveal-delay-2">
+        <div class="flow-step-icon">&#9889;</div>
+        <h4>Act</h4>
+        <p>Precise next steps are delivered to each stakeholder — before the next session even starts.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     RESULT CHAIN
+     ═══════════════════════════════════════ -->
+<section class="results section-pad" id="solutions">
+  <div class="container">
+    <div class="results-header">
+      <p class="label reveal">The result</p>
+      <h2 class="reveal reveal-delay-1">Intelligence that reaches every stakeholder</h2>
+      <p class="body-md reveal reveal-delay-2">TransparencEd doesn't just generate data. It delivers the right insight to the right person at the right moment.</p>
+    </div>
+
+    <div class="results-grid">
+      <div class="result-card reveal">
+        <div class="result-role">Tutor</div>
+        <div class="result-tagline">Precise. Prepared. Effective.</div>
+        <div class="result-desc">Knows exactly what each student needs before the session starts.</div>
+        <div class="mini-mockup">
+          <div class="brief-section-label">&#127919; Session brief</div>
+          <div class="mini-brief-item"><div class="mini-dot" style="background:var(--ocean)"></div> Focus: Quadratic formula</div>
+          <div class="mini-brief-item"><div class="mini-dot" style="background:var(--health-yellow)"></div> Alert: Confidence dipped</div>
+          <div class="mini-brief-item"><div class="mini-dot" style="background:var(--health-green)"></div> Win: Factoring improved 20%</div>
+        </div>
+      </div>
+
+      <div class="result-card reveal reveal-delay-1">
+        <div class="result-role">Student</div>
+        <div class="result-tagline">Guided. Progressing. Owning it.</div>
+        <div class="result-desc">A personalized path that learns with them between sessions.</div>
+        <div class="mini-mockup">
+          <div class="brief-section-label">&#128200; Smart Path</div>
+          <div class="mini-path">
+            <div class="path-node done">&#10003;</div>
+            <div class="path-line done"></div>
+            <div class="path-node done">&#10003;</div>
+            <div class="path-line done"></div>
+            <div class="path-node current">3</div>
+            <div class="path-line"></div>
+            <div class="path-node upcoming">4</div>
+            <div class="path-line"></div>
+            <div class="path-node upcoming">5</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="result-card reveal reveal-delay-2">
+        <div class="result-role">Parent</div>
+        <div class="result-tagline">Informed. Aligned. Confident.</div>
+        <div class="result-desc">Session insights and gameplan progress in one clear picture.</div>
+        <div class="mini-mockup">
+          <div class="brief-section-label">&#128203; Session digest</div>
+          <div class="mini-digest-item">&#9989; Covered: Quadratic formula</div>
+          <div class="mini-digest-item">&#128200; Progress: 78% → 85%</div>
+          <div class="mini-digest-item">&#127919; Next: Review factoring</div>
+        </div>
+      </div>
+
+      <div class="result-card reveal reveal-delay-3">
+        <div class="result-role">Admin</div>
+        <div class="result-tagline">Free. Focused. Scaling.</div>
+        <div class="result-desc">Risk signals caught before they become churn. Time back to grow.</div>
+        <div class="mini-mockup">
+          <div class="brief-section-label">&#127973; HealthCards</div>
+          <div class="mini-health-row">
+            <div class="mini-health-card">
+              <div class="mini-health-dot" style="background:var(--health-green)"></div>
+              <div class="mini-health-name">Emma C.</div>
+              <div class="mini-health-status">On Track</div>
+            </div>
+            <div class="mini-health-card">
+              <div class="mini-health-dot" style="background:var(--health-yellow)"></div>
+              <div class="mini-health-name">Jake M.</div>
+              <div class="mini-health-status">Watch</div>
+            </div>
+            <div class="mini-health-card">
+              <div class="mini-health-dot" style="background:var(--health-red)"></div>
+              <div class="mini-health-name">Sofia R.</div>
+              <div class="mini-health-status">At Risk</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     PRODUCT SHOWCASE — BENTO GRID
+     ═══════════════════════════════════════ -->
+<section class="product-showcase section-pad" id="product">
+  <div class="container">
+    <div class="product-header">
+      <p class="label reveal">Platform</p>
+      <h2 class="reveal reveal-delay-1">Built to see what others can't</h2>
+      <p class="body-md reveal reveal-delay-2">Every feature works together to turn session intelligence into student outcomes.</p>
+    </div>
+
+    <div class="bento-grid">
+      <div class="bento-card bento-health reveal">
+        <div class="bento-card-label" style="color:var(--tutor)">HealthCards</div>
+        <h3>Catch risk before it costs you a family</h3>
+        <p class="bento-desc">Every student gets a live health indicator. Green, yellow, red — your team sees the signal before the cancellation email.</p>
+        <div class="health-grid-mock">
+          <div class="health-mock-card">
+            <div class="health-mock-header">
+              <div class="health-mock-avatar" style="background:linear-gradient(135deg,#4ECDC4,var(--tutor))">EC</div>
+              <div class="health-status-dot" style="background:var(--health-green)"></div>
+            </div>
+            <div class="health-mock-name">Emma Chen</div>
+            <div class="health-mock-subject">Algebra II</div>
+            <div class="health-mock-bar"><div class="health-mock-bar-fill" style="width:85%;background:var(--health-green)"></div></div>
+          </div>
+          <div class="health-mock-card">
+            <div class="health-mock-header">
+              <div class="health-mock-avatar" style="background:linear-gradient(135deg,#FFB347,#FF6B6B)">JM</div>
+              <div class="health-status-dot" style="background:var(--health-yellow)"></div>
+            </div>
+            <div class="health-mock-name">Jake Miller</div>
+            <div class="health-mock-subject">Reading Comp</div>
+            <div class="health-mock-bar"><div class="health-mock-bar-fill" style="width:52%;background:var(--health-yellow)"></div></div>
+          </div>
+          <div class="health-mock-card">
+            <div class="health-mock-header">
+              <div class="health-mock-avatar" style="background:linear-gradient(135deg,#E88D97,var(--parent))">SR</div>
+              <div class="health-status-dot" style="background:var(--health-red)"></div>
+            </div>
+            <div class="health-mock-name">Sofia Rodriguez</div>
+            <div class="health-mock-subject">Chemistry</div>
+            <div class="health-mock-bar"><div class="health-mock-bar-fill" style="width:28%;background:var(--health-red)"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bento-card bento-sessions reveal reveal-delay-1">
+        <div class="bento-card-label" style="color:var(--ocean)">Session Intelligence</div>
+        <h3>Every session, decoded</h3>
+        <p class="bento-desc">AI-powered summaries, key moments, and next steps — generated from every recorded session.</p>
+        <div class="session-mock">
+          <div class="session-mock-header">
+            <span class="session-mock-title">Session with Emma C.</span>
+            <span class="session-mock-time">45 min</span>
+          </div>
+          <div class="transcript-line">
+            <span class="transcript-speaker">Tutor:</span>
+            <span class="transcript-text">Let's try the quadratic formula with <span class="transcript-highlight">negative coefficients</span>...</span>
+          </div>
+          <div class="transcript-line">
+            <span class="transcript-speaker">Emma:</span>
+            <span class="transcript-text">Oh wait, I think I see — the negative flips the sign?</span>
+          </div>
+          <div class="ai-insight-box">
+            <div class="ai-insight-label">&#10022; AI Insight</div>
+            <div class="ai-insight-text">Breakthrough moment detected — Emma self-corrected on negative coefficient handling. Recommend reinforcing with 3 similar problems next session.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bento-card bento-paths reveal">
+        <div class="bento-card-label" style="color:var(--student)">Smart Paths</div>
+        <h3>Personalized learning that adapts</h3>
+        <p class="bento-desc">Each student follows a path that evolves with them — between sessions, not just during.</p>
+        <div class="path-mock">
+          <div class="path-mock-track">
+            <div class="path-mock-node completed">&#10003;</div>
+            <div class="path-mock-connector done"></div>
+            <div class="path-mock-node completed">&#10003;</div>
+            <div class="path-mock-connector done"></div>
+            <div class="path-mock-node active">3</div>
+            <div class="path-mock-connector pending"></div>
+            <div class="path-mock-node locked">4</div>
+            <div class="path-mock-connector pending"></div>
+            <div class="path-mock-node locked">5</div>
+            <div class="path-mock-connector pending"></div>
+            <div class="path-mock-node locked">6</div>
+          </div>
+          <div class="path-mock-labels">
+            <span>Fractions</span>
+            <span>Decimals</span>
+            <span style="color:var(--student);font-weight:600">Algebra I</span>
+            <span>Equations</span>
+            <span>Graphing</span>
+            <span>Quadratics</span>
+          </div>
+          <div class="path-mock-stat">
+            <span>&#128202;</span>
+            <span>72% mastery · 2 of 6 topics complete · Next: Warm Up ready</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="bento-card bento-practice reveal reveal-delay-1">
+        <div class="bento-card-label" style="color:var(--amber)">Practice</div>
+        <h3>Learning between sessions</h3>
+        <p class="bento-desc">AI-powered warm-ups and lock-ins that reinforce every session.</p>
+        <div class="practice-mock">
+          <div class="practice-bubble ai">Let's warm up for today's session! &#127919;<br><br>Last time you nailed factoring. Quick review — what are the factors of x&#178; + 5x + 6?</div>
+          <div class="practice-bubble user">(x + 2)(x + 3)</div>
+          <div class="practice-bubble ai">Perfect! &#9989; You're ready. Now let's build on that for today's quadratic formula work...</div>
+          <div class="practice-input">
+            <span class="practice-input-text">Type your answer...</span>
+            <div class="practice-input-btn"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bento-card bento-analytics reveal reveal-delay-2">
+        <div class="bento-card-label">Analytics</div>
+        <h3>Growth you can see</h3>
+        <p class="bento-desc">Track what matters across your entire operation.</p>
+        <div class="analytics-mock">
+          <div class="analytics-bars">
+            <div class="analytics-bar" style="height:35%;background:rgba(255,255,255,0.1)"></div>
+            <div class="analytics-bar" style="height:45%;background:rgba(255,255,255,0.12)"></div>
+            <div class="analytics-bar" style="height:40%;background:rgba(255,255,255,0.14)"></div>
+            <div class="analytics-bar" style="height:55%;background:rgba(255,255,255,0.16)"></div>
+            <div class="analytics-bar" style="height:50%;background:rgba(255,255,255,0.18)"></div>
+            <div class="analytics-bar" style="height:65%;background:rgba(255,255,255,0.2)"></div>
+            <div class="analytics-bar" style="height:60%;background:rgba(255,255,255,0.22)"></div>
+            <div class="analytics-bar" style="height:78%;background:var(--amber-glow)"></div>
+          </div>
+          <div class="analytics-stat">
+            <span class="analytics-number">+34%</span>
+            <span class="analytics-unit">retention this quarter</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     NETWORK EFFECT
+     ═══════════════════════════════════════ -->
+<section class="network section-pad">
+  <div class="container network-inner">
+    <div class="network-content">
+      <p class="label reveal">The unfair advantage</p>
+      <h2 class="reveal reveal-delay-1">Your tutoring gets smarter with every session — and every company on the platform</h2>
+      <p class="body-lg reveal reveal-delay-2">No spreadsheet, no competitor, and no doing-nothing can ever replicate this.</p>
+      <div class="network-quote reveal reveal-delay-3">
+        "Every tutoring company on TransparencEd contributes to a shared intelligence fabric. Your students benefit not just from their own sessions — but from the collective experience of every operator on the platform."
+      </div>
+    </div>
+    <div class="network-viz reveal reveal-delay-2">
+      <div class="network-node node-1">T1</div>
+      <div class="network-node node-2">T2</div>
+      <div class="network-node node-3">&#10022;</div>
+      <div class="network-node node-4">T3</div>
+      <div class="network-node node-5">T4</div>
+      <div class="network-node node-6">T5</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     STATS
+     ═══════════════════════════════════════ -->
+<section class="stats">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="reveal">
+        <div class="stat-number" data-target="10000" data-suffix="+">0</div>
+        <div class="stat-label">Sessions analyzed</div>
+      </div>
+      <div class="reveal reveal-delay-1">
+        <div class="stat-number" data-target="98" data-suffix="%">0</div>
+        <div class="stat-label">Risk signals caught early</div>
+      </div>
+      <div class="reveal reveal-delay-2">
+        <div class="stat-number" data-target="3" data-suffix="x">0</div>
+        <div class="stat-label">Faster tutor preparation</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     FINAL CTA
+     ═══════════════════════════════════════ -->
+<section class="cta-final">
+  <div class="container cta-inner">
+    <p class="label reveal">Get started</p>
+    <h2 class="reveal reveal-delay-1">See what your sessions are trying to tell you</h2>
+    <p class="body-lg reveal reveal-delay-2">Join forward-thinking tutoring companies using TransparencEd to transform every session into an opportunity.</p>
+    <div class="cta-buttons reveal reveal-delay-3">
+      <a href="#demo" class="btn btn-primary">Request a demo</a>
+      <a href="#trial" class="btn btn-amber">Start free trial</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     FOOTER
+     ═══════════════════════════════════════ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="/" class="nav-logo" style="color:white">
+          <div class="logo-icon"></div>
+          <span><span style="color:rgba(255,255,255,0.9)">Transparenc</span><span style="color:var(--ocean)">Ed</span></span>
+        </a>
+        <p>The tutoring platform that sees what others miss. Invisible signals, made visible.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Product</h4>
+        <ul>
+          <li><a href="#">Platform Overview</a></li>
+          <li><a href="#">Session Intelligence</a></li>
+          <li><a href="#">HealthCards</a></li>
+          <li><a href="#">Smart Paths</a></li>
+          <li><a href="#">Practice Agent</a></li>
+          <li><a href="#">Pricing</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Solutions</h4>
+        <ul>
+          <li><a href="#">Solo Tutors</a></li>
+          <li><a href="#">Tutoring Companies</a></li>
+          <li><a href="#">Enterprise</a></li>
+          <li><a href="#">Integrations</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Case Studies</a></li>
+          <li><a href="#">Consultant Kit</a></li>
+          <li><a href="#">Templates</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Security & Privacy</a></li>
+          <li><a href="#">Contact</a></li>
+          <li><a href="#">Careers</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 TransparencEd. All rights reserved.</span>
+      <div class="footer-legal">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">FERPA Compliance</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══════════════════════════════════════
+     JAVASCRIPT
+     ═══════════════════════════════════════ -->
+<script>
+// Scroll-triggered reveals
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+// Nav scroll effect
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 20);
+}, { passive: true });
+
+// Signal particles
+function createParticles() {
+  const container = document.getElementById('heroParticles');
+  if (!container) return;
+  for (let i = 0; i < 18; i++) {
+    const particle = document.createElement('div');
+    particle.className = 'signal-particle';
+    const size = 4 + Math.random() * 6;
+    particle.style.width = size + 'px';
+    particle.style.height = size + 'px';
+    particle.style.left = (10 + Math.random() * 80) + '%';
+    particle.style.top = (20 + Math.random() * 60) + '%';
+    particle.style.animationDuration = (6 + Math.random() * 6) + 's';
+    particle.style.animationDelay = (Math.random() * 8) + 's';
+    container.appendChild(particle);
+  }
+}
+createParticles();
+
+// Counter animation
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const el = entry.target;
+      const target = parseInt(el.dataset.target);
+      const suffix = el.dataset.suffix || '';
+      const duration = 2000;
+      const start = performance.now();
+
+      function animate(now) {
+        const progress = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const current = Math.round(target * eased);
+        el.textContent = current.toLocaleString() + suffix;
+        if (progress < 1) requestAnimationFrame(animate);
+      }
+      requestAnimationFrame(animate);
+      counterObserver.unobserve(el);
+    }
+  });
+}, { threshold: 0.5 });
+
+document.querySelectorAll('.stat-number[data-target]').forEach(el => {
+  counterObserver.observe(el);
+});
+
+// Network lines
+function drawNetworkLines() {
+  const viz = document.querySelector('.network-viz');
+  if (!viz) return;
+  const nodes = viz.querySelectorAll('.network-node');
+  const connections = [[0,2],[1,3],[2,4],[3,5],[0,3],[2,5],[1,2],[4,5]];
+
+  connections.forEach(([a, b]) => {
+    const nodeA = nodes[a];
+    const nodeB = nodes[b];
+    if (!nodeA || !nodeB) return;
+
+    const line = document.createElement('div');
+    line.className = 'network-line';
+
+    const ax = nodeA.offsetLeft + nodeA.offsetWidth / 2;
+    const ay = nodeA.offsetTop + nodeA.offsetHeight / 2;
+    const bx = nodeB.offsetLeft + nodeB.offsetWidth / 2;
+    const by = nodeB.offsetTop + nodeB.offsetHeight / 2;
+
+    const length = Math.sqrt((bx - ax) ** 2 + (by - ay) ** 2);
+    const angle = Math.atan2(by - ay, bx - ax) * 180 / Math.PI;
+
+    line.style.width = length + 'px';
+    line.style.left = ax + 'px';
+    line.style.top = ay + 'px';
+    line.style.transform = `rotate(${angle}deg)`;
+
+    viz.appendChild(line);
+  });
+}
+
+setTimeout(drawNetworkLines, 500);
+window.addEventListener('resize', () => {
+  document.querySelectorAll('.network-line').forEach(l => l.remove());
+  drawNetworkLines();
+});
+</script>
+
+</body>
+</html>
